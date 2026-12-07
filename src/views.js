@@ -15,6 +15,8 @@ const SYMBOL_FILES = {
   purple: "ability-purple.svg",
   brown: "ability-brown.svg",
   white: "ability-white.svg",
+  pink: "ability-pink.svg",
+  aqua: "ability-aqua.svg",
 };
 const COLOR_WORDS = {
   rojo: "red",
@@ -33,6 +35,10 @@ const COLOR_WORDS = {
   cafés: "brown",
   blanco: "white",
   blancos: "white",
+  rosa: "pink",
+  rosas: "pink",
+  turquesa: "aqua",
+  turquesas: "aqua",
 };
 export const dieSymbol = (color, label, className = "rule-icon") =>
   `<img class="${className}" src="./assets/icons/${SYMBOL_FILES[color]}" alt="${escapeHtml(label)}" title="${escapeHtml(label)}">`;
@@ -61,6 +67,8 @@ const RULE_ICONS = {
   espadas: "swords.svg",
   fan: "fans.svg",
   fans: "fans.svg",
+  "ficha de mano": "hand.png",
+  "fichas de mano": "hand.png",
   especial: "power.svg",
   "símbolo especial": "power.svg",
 };
@@ -82,7 +90,7 @@ export const ruleIcon = (label, color) => {
 };
 export const summaryWithIcons = (text, color) =>
   escapeHtml(text).replace(
-    /(?<![\p{L}])(?:(\d+) )?(este dado|símbolo especial|movimientos?|monedas?|créditos?|espadas?|fans?|especial|símbolos?|rojos?|naranjas?|amarillos?|verdes?|azules|azul|morados?|cafés?|blancos?)(?![\p{L}])/giu,
+    /(?<![\p{L}])(?:(\d+) )?(este dado|símbolo especial|fichas? de mano|movimientos?|monedas?|créditos?|espadas?|fans?|especial|símbolos?|rojos?|naranjas?|amarillos?|verdes?|azules|azul|morados?|cafés?|blancos?|rosas?|turquesas?)(?![\p{L}])/giu,
     (_, amount, label) =>
       amount
         ? `<span class="rule-quantity">${amount} ${ruleIcon(label, color)}</span>`
@@ -102,14 +110,14 @@ export const effectLines = (card) => {
       if (!match) return { phase: "", qualifier: "", text: part.trim() };
       return {
         phase: match[1],
-        qualifier: match[2] || "",
+        qualifier: (match[2] || "").toLowerCase(),
         text: match[3].trim(),
       };
     })
     .filter((line) => line.text);
 };
 
-export function cardSlot(color, card, editable = true) {
+export function cardSlot(color, card, editable = true, optionCount = 7) {
   return `<article class="card-slot ${card ? "chosen" : "empty"}" style="--accent:${color.color}" data-color="${color.id}">
     ${card ? "" : `<div class="card-top"><span class="color-label"><i></i>${color.name}</span><span class="pending">Por elegir</span></div>`}
     ${
@@ -119,13 +127,13 @@ export function cardSlot(color, card, editable = true) {
       <span class="effect-lines">${effectLines(card)
         .map(
           (line) =>
-            `<span class="effect-line"><span class="phase phase-${line.phase.toLowerCase()}">${escapeHtml(line.phase)}</span><span class="effect-copy">${line.qualifier ? `<strong>${escapeHtml(line.qualifier === "especial" ? "Especial" : "Comparar espadas")}:</strong> ` : ""}${summaryWithIcons(line.text, card.color)}</span></span>`,
+            `<span class="effect-line"><span class="phase phase-${line.phase.toLowerCase()}">${line.qualifier === "especial" ? ruleIcon("especial") : ""}${escapeHtml(line.phase)}</span><span class="effect-copy">${line.qualifier === "comparar espadas" ? "<strong>Comparar espadas:</strong> " : ""}${summaryWithIcons(line.text, card.color)}</span></span>`,
         )
         .join("")}</span>
     </button>${editable ? `<button class="change-card" data-action="choose" data-color="${color.id}" aria-label="Cambiar carta ${color.name.toLowerCase()}">Cambiar carta</button>` : ""}`
         : `
     <button class="empty-choice" data-action="choose" data-color="${color.id}" aria-label="Elegir carta ${color.name.toLowerCase()}">
-      ${dice(color)}<strong>Elige la carta ${color.name.toLowerCase()}</strong><span>7 opciones para este dado</span><span class="choose-cta">+ Elegir carta</span>
+      ${dice(color)}<strong>Elige la carta ${color.name.toLowerCase()}</strong><span>${optionCount} opciones para este dado</span><span class="choose-cta">+ Elegir carta</span>
     </button>`
     }
   </article>`;

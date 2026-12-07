@@ -1064,5 +1064,740 @@
       9
     ],
     "translationPage": 1
+  },
+  "mine-mine": {
+    "sections": [
+      {
+        "title": "Activo · símbolo especial",
+        "paragraphs": [
+          "Cada símbolo especial de esta carta en tu zona activa vale 2 espadas."
+        ]
+      },
+      {
+        "title": "Correr · comparar espadas",
+        "paragraphs": [
+          "Compara las espadas de las zonas activas durante Correr. Solo quien tenga más puede aplicar este efecto; conserva esa condición el resto de la ronda aunque después use o pierda dados. En empate gana la persona empatada más cercana al jugador inicial, empezando por este y siguiendo en sentido horario.",
+          "Si te corresponde, mira el dado de jugador inicial de esta ronda y gana 4 veces el premio que muestre. Si muestra un éxito, también debes perder 1 dado rojo y devolverlo a su reserva.",
+          "Si el dado de jugador inicial muestra una cara vacía, no ganas nada, pero tampoco pierdes el dado rojo. Aunque quien tiene el dado de jugador inicial falle, puedes usar esta habilidad si el dado muestra un éxito."
+        ]
+      },
+      {
+        "title": "Ejemplo",
+        "paragraphs": [
+          "Si el dado de jugador inicial muestra 1 crédito, ganas 4 créditos y pierdes 1 dado rojo."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      14,
+      13,
+      9
+    ],
+    "fowlPlayPages": [
+      4
+    ],
+    "translationPage": null
+  },
+  "take-that": {
+    "sections": [
+      {
+        "title": "Correr · comparar espadas",
+        "paragraphs": [
+          "Compara las espadas de las zonas activas durante Correr. Solo quien tenga más puede aplicar este efecto; conserva esa condición el resto de la ronda aunque después use o pierda dados. En empate gana la persona empatada más cercana al jugador inicial, empezando por este y siguiendo en sentido horario.",
+          "Si te corresponde, gana 1 ficha de mano y 3 créditos, y elige a un rival: debe darte uno de sus dados.",
+          "Si te corresponde resolver este efecto, debes perder 1 dado rojo y devolverlo a su reserva, aunque renuncies al beneficio."
+        ]
+      },
+      {
+        "title": "El dado que recibes",
+        "paragraphs": [
+          "Quien te da el dado lo elige y puede tomarlo de cualquiera de sus zonas; lo coloca en tu Descarte. Si está en su zona activa, puede usarlo antes de dártelo.",
+          "Nadie puede darte el dado de jugador inicial."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      14,
+      13,
+      9
+    ],
+    "fowlPlayPages": [
+      4
+    ],
+    "translationPage": null
+  },
+  "one-two-munch": {
+    "sections": [
+      {
+        "title": "Ahora · tirada adicional",
+        "paragraphs": [
+          "Al llevar este símbolo a la zona activa, elige: tirar 1 dado de tu zona de robo, o tirar 2 dados grises de tu zona de robo.",
+          "El «+ tirar» de la carta usa el icono del paso Tirar (p. 10): elige esa cantidad de dados de tu zona de robo y tíralos, como hace Dugout.",
+          "Si no quedan suficientes dados en Robo, pasa primero los de Descarte a Robo y continúa eligiendo.",
+          "Esta tirada adicional no es presionar: no puedes fallar con ella. Los éxitos van a la zona activa y los resultados vacíos permanecen en Tirar. Resuelve normalmente las habilidades Ahora que aparezcan."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      14,
+      13,
+      10,
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null,
+    "sourceDecision": "Interpretación propia: el reglamento de Fowl Play no define el símbolo «+ tirar». Se resuelve como las tiradas adicionales del juego base (Dugout, p. 14) porque usa el símbolo del paso Tirar (p. 10)."
+  },
+  "this-is-a-beaver": {
+    "sections": [
+      {
+        "title": "Ahora · tirada adicional",
+        "paragraphs": [
+          "Al llevar este símbolo a la zona activa, tira 1 dado de tu zona de robo. Si tu corredor está en una casilla de premio, tira 2 dados más: 3 en total.",
+          "El «+ tirar» de la carta usa el icono del paso Tirar (p. 10): elige esa cantidad de dados de tu zona de robo y tíralos, como hace Dugout.",
+          "Si no quedan suficientes dados en Robo, pasa primero los de Descarte a Robo y continúa eligiendo.",
+          "Esta tirada adicional no es presionar: no puedes fallar con ella. Los éxitos van a la zona activa y los resultados vacíos permanecen en Tirar. Resuelve normalmente las habilidades Ahora que aparezcan."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      14,
+      13,
+      12,
+      10,
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null,
+    "sourceDecision": "Interpretación propia: el reglamento de Fowl Play no define el símbolo «+ tirar». Se resuelve como las tiradas adicionales del juego base (Dugout, p. 14) porque usa el símbolo del paso Tirar (p. 10)."
+  },
+  "mucheesem": {
+    "sections": [
+      {
+        "title": "Correr",
+        "paragraphs": [
+          "Gana 1 movimiento y 1 moneda."
+        ]
+      },
+      {
+        "title": "Correr · símbolo especial",
+        "paragraphs": [
+          "Con el símbolo especial, también ganas 1 ficha de mano: tu cantidad de robo aumenta en 1 de forma permanente (p. 11).",
+          "Como cualquier símbolo especial, también cuenta como el símbolo normal de esta carta (p. 9)."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      11,
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null
+  },
+  "intoxicated-cheese": {
+    "sections": [
+      {
+        "title": "Ahora · movimiento inmediato",
+        "paragraphs": [
+          "Al llevar este símbolo a la zona activa, gana 1 movimiento por cada color diferente de tus dados activos y úsalos en ese momento para mover tu corredor.",
+          "El amarillo de este dado cuenta como uno de los colores. Gris claro y gris oscuro cuentan juntos como un solo color. El dado de jugador inicial cuenta como un color propio.",
+          "Para comprobar los colores, cuenta cualquier dado en tu zona activa, incluso si está mostrando una cara vacía.",
+          "Si usas dados rosas con símbolo especial, su pérdida de movimiento se aplica en tu paso Mover, no ahora (Fowl Play, p. 1)."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      15,
+      9
+    ],
+    "fowlPlayPages": [
+      4,
+      1
+    ],
+    "translationPage": null
+  },
+  "pinowple": {
+    "sections": [
+      {
+        "title": "Activo · protege tu próxima presión",
+        "paragraphs": [
+          "Usa este dado: la próxima vez que presiones esta ronda, no puedes fallar."
+        ]
+      },
+      {
+        "title": "Ahora · símbolo especial",
+        "paragraphs": [
+          "Con el símbolo especial, repite inmediatamente cualquier habilidad Ahora de otro dado de tu zona activa, antes de volver a presionar.",
+          "Como cualquier símbolo especial, también cuenta como el símbolo normal de esta carta (p. 9)."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      15,
+      9
+    ],
+    "fowlPlayPages": [
+      4
+    ],
+    "translationPage": null
+  },
+  "benjamin-the-pineapple": {
+    "sections": [
+      {
+        "title": "Activo · vuelve a tirarlo",
+        "paragraphs": [
+          "Si presionas, puedes mover primero este dado de tu zona activa a tu zona de tirar para incluirlo en la tirada."
+        ]
+      },
+      {
+        "title": "Ahora · símbolo especial",
+        "paragraphs": [
+          "Con el símbolo especial, al llevar este dado a la zona activa, mueve 1 dado gris de tu zona de tirar a tu zona activa y déjalo con la cara que prefieras.",
+          "Si no quedan dados grises en Tirar, no hay efecto.",
+          "Como cualquier símbolo especial, también cuenta como el símbolo normal de esta carta (p. 9)."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      15,
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null
+  },
+  "shama-llama-ding-dong": {
+    "sections": [
+      {
+        "title": "Correr · cuenta colores distintos",
+        "paragraphs": [
+          "Gana 1 moneda por cada color diferente entre los dados de tu zona activa.",
+          "No cuentan el azul (tampoco el de este dado), el gris ni el dado de jugador inicial.",
+          "Para comprobar los colores, cuenta cualquier dado en tu zona activa, incluso si está mostrando una cara vacía."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null
+  },
+  "mo-llama": {
+    "sections": [
+      {
+        "title": "Correr · cuenta tus símbolos",
+        "paragraphs": [
+          "Cuenta los símbolos de este color en tu zona activa y gana un único premio según el total.",
+          "1 símbolo: 2 monedas. 2 símbolos: 3 créditos y 2 movimientos. 3 símbolos: 6 créditos y 4 movimientos.",
+          "Con 4 o más símbolos no ganas nada por los dados azules. Después de resolver el premio, todos tus dados azules se consideran usados."
+        ]
+      },
+      {
+        "title": "Ejemplo",
+        "paragraphs": [
+          "Con 2 símbolos en tu zona activa ganas 3 créditos y 2 movimientos, y ambos dados quedan usados."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      9
+    ],
+    "fowlPlayPages": [
+      4
+    ],
+    "translationPage": null
+  },
+  "scrappy-dino": {
+    "sections": [
+      {
+        "title": "Correr · elige un beneficio",
+        "paragraphs": [
+          "Por cada dado que uses, elige: ganar 3 movimientos, o descartar 1 ficha de mano para ganar 6 movimientos.",
+          "Cada ficha de mano aumenta en 1 tu cantidad de robo de forma permanente (p. 11); al descartarla pierdes ese aumento. Si no tienes fichas de mano, solo puedes elegir la primera opción."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      11,
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null
+  },
+  "big-dinosaur": {
+    "sections": [
+      {
+        "title": "Correr",
+        "paragraphs": [
+          "Gana 5 movimientos."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null
+  },
+  "fluffy": {
+    "sections": [
+      {
+        "title": "Ahora · tirada gratuita",
+        "paragraphs": [
+          "Si decides usar esta habilidad, debes hacerlo en el momento en que sale el símbolo.",
+          "Elige un dado rosa o turquesa. Toma gratis ese dado de su reserva y tíralo en tu zona de tirar: es una tirada libre solo con ese dado y no puedes fallar con ella. Si sale éxito, muévelo a tu zona activa.",
+          "La carta no pide devolver el dado obtenido: lo conservas."
+        ]
+      },
+      {
+        "title": "Correr · pérdida obligatoria",
+        "paragraphs": [
+          "Durante Correr debes perder este dado café y devolverlo a su reserva.",
+          "Si fallas durante tu fase de Tirar, este dado pasa a Descarte y no puedes usar su habilidad Correr; por eso no lo pierdes."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      9
+    ],
+    "fowlPlayPages": [
+      4
+    ],
+    "translationPage": null
+  },
+  "smart-pup": {
+    "sections": [
+      {
+        "title": "Ahora · tirada adicional",
+        "paragraphs": [
+          "Al llevar este símbolo a la zona activa, tira 1 dado de tu zona de robo.",
+          "El «+ tirar» de la carta usa el icono del paso Tirar (p. 10): elige esa cantidad de dados de tu zona de robo y tíralos, como hace Dugout.",
+          "Si no quedan suficientes dados en Robo, pasa primero los de Descarte a Robo y continúa eligiendo.",
+          "Esta tirada adicional no es presionar: no puedes fallar con ella. Los éxitos van a la zona activa y los resultados vacíos permanecen en Tirar. Resuelve normalmente las habilidades Ahora que aparezcan."
+        ]
+      },
+      {
+        "title": "Correr",
+        "paragraphs": [
+          "Gana 1 moneda.",
+          "Si después compras 2 dados en el paso Comprar, debes perder este dado y devolverlo a su reserva.",
+          "Si fallaste y este dado pasó a Descarte, su habilidad Correr no se resuelve y no lo pierdes por ella."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      14,
+      13,
+      10,
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null,
+    "sourceDecision": "Interpretación propia: el reglamento de Fowl Play no define el símbolo «+ tirar». Se resuelve como las tiradas adicionales del juego base (Dugout, p. 14) porque usa el símbolo del paso Tirar (p. 10)."
+  },
+  "scrappy-cat": {
+    "sections": [
+      {
+        "title": "Correr · elige un beneficio",
+        "paragraphs": [
+          "Por cada dado que uses, elige: ganar 1 movimiento, o descartar 1 ficha de mano para ganar 1 dado cualquiera de las reservas y colocarlo en tu Descarte.",
+          "Cada ficha de mano aumenta en 1 tu cantidad de robo de forma permanente (p. 11); al descartarla pierdes ese aumento. Si no tienes fichas de mano, solo puedes elegir la primera opción."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      11,
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null
+  },
+  "cat-now": {
+    "sections": [
+      {
+        "title": "Ahora · elige un beneficio",
+        "paragraphs": [
+          "Al llevar este símbolo a la zona activa, elige: ganar 1 crédito, o mover 1 dado que no sea blanco de tu zona de tirar a tu zona activa y dejarlo con la cara que prefieras.",
+          "Si eliges una cara con habilidad Ahora, puedes resolverla inmediatamente. Si no quedan en Tirar dados que no sean blancos, solo puedes ganar el crédito."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null
+  },
+  "much-munch": {
+    "sections": [
+      {
+        "title": "Activo · cada dado rojo",
+        "paragraphs": [
+          "Mientras este dado esté en tu zona activa, cada vez que llegue a ella un dado rojo, gana 1 crédito y tira 2 dados de tu zona de robo. Los dados rojos que ya estaban en tu zona activa no cuentan.",
+          "El «+ tirar» de la carta usa el icono del paso Tirar (p. 10): elige esa cantidad de dados de tu zona de robo y tíralos, como hace Dugout.",
+          "Si no quedan suficientes dados en Robo, pasa primero los de Descarte a Robo y continúa eligiendo.",
+          "Esta tirada adicional no es presionar: no puedes fallar con ella. Los éxitos van a la zona activa y los resultados vacíos permanecen en Tirar. Resuelve normalmente las habilidades Ahora que aparezcan."
+        ]
+      },
+      {
+        "title": "Dado rosa · pierde 1 movimiento",
+        "paragraphs": [
+          "Si usas un dado rosa que muestra el símbolo especial, debes perder 1 movimiento en tu paso Mover, antes de mover tu corredor, aunque esta carta no tenga un efecto propio para el símbolo especial. Esta pérdida no puede dejarte por debajo de 0.",
+          "El movimiento que usas antes de Mover, como el de Intoxicated Cheese o The Honorable Feathers McDoo, no se reduce: la pérdida llega en tu paso Mover."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      14,
+      13,
+      10,
+      9
+    ],
+    "fowlPlayPages": [
+      1
+    ],
+    "translationPage": null,
+    "sourceDecision": "Interpretación propia: el reglamento de Fowl Play no define el símbolo «+ tirar». Se resuelve como las tiradas adicionales del juego base (Dugout, p. 14) porque usa el símbolo del paso Tirar (p. 10)."
+  },
+  "vant-to-roll-zee-dice": {
+    "sections": [
+      {
+        "title": "Activo · al presionar con éxito",
+        "paragraphs": [
+          "Cada vez que presiones y no falles, mueve 1 dado blanco o gris de tu zona de tirar a tu zona activa y déjalo con la cara que prefieras.",
+          "Si no te quedan dados blancos ni grises en Tirar, no tiene efecto."
+        ]
+      },
+      {
+        "title": "Dado rosa · pierde 1 movimiento",
+        "paragraphs": [
+          "Si usas un dado rosa que muestra el símbolo especial, debes perder 1 movimiento en tu paso Mover, antes de mover tu corredor, aunque esta carta no tenga un efecto propio para el símbolo especial. Esta pérdida no puede dejarte por debajo de 0.",
+          "El movimiento que usas antes de Mover, como el de Intoxicated Cheese o The Honorable Feathers McDoo, no se reduce: la pérdida llega en tu paso Mover."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      9
+    ],
+    "fowlPlayPages": [
+      4,
+      1
+    ],
+    "translationPage": null
+  },
+  "nom-nom": {
+    "sections": [
+      {
+        "title": "Ahora · gana un dado café",
+        "paragraphs": [
+          "Al llevar este símbolo a la zona activa, gana 1 dado café de su reserva y colócalo en tu zona de tirar. La carta no pide devolverlo: lo conservas.",
+          "Por analogía con Fluffy y Pink Undead, que usan la misma expresión: lo tiras en una tirada libre solo con ese dado, sin poder fallar, y si sale éxito lo mueves a tu zona activa."
+        ]
+      },
+      {
+        "title": "Dado rosa · pierde 1 movimiento",
+        "paragraphs": [
+          "Si usas un dado rosa que muestra el símbolo especial, debes perder 1 movimiento en tu paso Mover, antes de mover tu corredor, aunque esta carta no tenga un efecto propio para el símbolo especial. Esta pérdida no puede dejarte por debajo de 0.",
+          "El movimiento que usas antes de Mover, como el de Intoxicated Cheese o The Honorable Feathers McDoo, no se reduce: la pérdida llega en tu paso Mover."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      9
+    ],
+    "fowlPlayPages": [
+      4,
+      1
+    ],
+    "translationPage": null,
+    "sourceDecision": "El reglamento de Fowl Play no aclara esta carta. «Colocarlo en tu zona de tirar» se resuelve como en Fluffy y Pink Undead (p. 4), que usan la misma expresión."
+  },
+  "water-lover": {
+    "sections": [
+      {
+        "title": "Ahora · créditos y agua",
+        "paragraphs": [
+          "Al llevar este símbolo a la zona activa, gana 1 crédito.",
+          "Si tu corredor está junto a una casilla de agua, puedes moverlo a esa casilla y ganar 2 créditos más. Si no estás junto al agua o decides no entrar, no ganas los 2 créditos adicionales."
+        ]
+      },
+      {
+        "title": "Dado rosa · pierde 1 movimiento",
+        "paragraphs": [
+          "Si usas un dado rosa que muestra el símbolo especial, debes perder 1 movimiento en tu paso Mover, antes de mover tu corredor, aunque esta carta no tenga un efecto propio para el símbolo especial. Esta pérdida no puede dejarte por debajo de 0.",
+          "El movimiento que usas antes de Mover, como el de Intoxicated Cheese o The Honorable Feathers McDoo, no se reduce: la pérdida llega en tu paso Mover."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      12,
+      9
+    ],
+    "fowlPlayPages": [
+      4,
+      1
+    ],
+    "translationPage": null
+  },
+  "fowl-being": {
+    "sections": [
+      {
+        "title": "Activo · grises que dan créditos",
+        "paragraphs": [
+          "Mientras este dado esté en tu zona activa, tus dados grises te dan créditos en lugar de monedas esta ronda."
+        ]
+      },
+      {
+        "title": "Ahora · símbolo especial",
+        "paragraphs": [
+          "Con el símbolo especial, al llevar este dado a la zona activa, tira también 2 dados de tu zona de robo.",
+          "El «+ tirar» de la carta usa el icono del paso Tirar (p. 10): elige esa cantidad de dados de tu zona de robo y tíralos, como hace Dugout.",
+          "Si no quedan suficientes dados en Robo, pasa primero los de Descarte a Robo y continúa eligiendo.",
+          "Esta tirada adicional no es presionar: no puedes fallar con ella. Los éxitos van a la zona activa y los resultados vacíos permanecen en Tirar. Resuelve normalmente las habilidades Ahora que aparezcan."
+        ]
+      },
+      {
+        "title": "Dado rosa · pierde 1 movimiento",
+        "paragraphs": [
+          "Si usas un dado rosa que muestra el símbolo especial, debes perder 1 movimiento en tu paso Mover, antes de mover tu corredor, aunque esta carta no tenga un efecto propio para el símbolo especial. Esta pérdida no puede dejarte por debajo de 0.",
+          "El movimiento que usas antes de Mover, como el de Intoxicated Cheese o The Honorable Feathers McDoo, no se reduce: la pérdida llega en tu paso Mover."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      14,
+      13,
+      10,
+      9
+    ],
+    "fowlPlayPages": [
+      1
+    ],
+    "translationPage": null,
+    "sourceDecision": "El reglamento de Fowl Play (p. 3) llama a esta carta «Foul Being»; se usa el nombre impreso en la carta. Interpretación propia: el reglamento de Fowl Play no define el símbolo «+ tirar». Se resuelve como las tiradas adicionales del juego base (Dugout, p. 14) porque usa el símbolo del paso Tirar (p. 10)."
+  },
+  "pink-undead": {
+    "sections": [
+      {
+        "title": "Ahora · dado rojo prestado",
+        "paragraphs": [
+          "Si decides usar esta habilidad, debes hacerlo en el momento en que sale el símbolo.",
+          "Toma gratis ese dado de su reserva y tíralo en tu zona de tirar: es una tirada libre solo con ese dado y no puedes fallar con ella. Si sale éxito, muévelo a tu zona activa.",
+          "Al final de la ronda debes devolver ese dado rojo a su reserva. Si fallas, pasa a Descarte como de costumbre y aun así lo devuelves al final de la ronda."
+        ]
+      },
+      {
+        "title": "Ahora · símbolo especial",
+        "paragraphs": [
+          "Con el símbolo especial, también ganas 1 espada.",
+          "Como cualquier símbolo especial, también cuenta como el símbolo normal de esta carta (p. 9)."
+        ]
+      },
+      {
+        "title": "Dado rosa · pierde 1 movimiento",
+        "paragraphs": [
+          "Si usas un dado rosa que muestra el símbolo especial, debes perder 1 movimiento en tu paso Mover, antes de mover tu corredor, aunque esta carta no tenga un efecto propio para el símbolo especial. Esta pérdida no puede dejarte por debajo de 0.",
+          "El movimiento que usas antes de Mover, como el de Intoxicated Cheese o The Honorable Feathers McDoo, no se reduce: la pérdida llega en tu paso Mover."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      9
+    ],
+    "fowlPlayPages": [
+      4,
+      1
+    ],
+    "translationPage": null
+  },
+  "count-flapula": {
+    "sections": [
+      {
+        "title": "Correr · cambia un dado",
+        "paragraphs": [
+          "Pierde 1 dado de cualquiera de tus zonas y devuélvelo a su reserva. Después gana 1 dado que cueste hasta 3 monedas más que el perdido y colócalo en tu Descarte.",
+          "Este dado no cuenta para el límite de 2 compras de la ronda, y después puedes comprar otro dado del mismo color.",
+          "No puedes perder el dado de jugador inicial."
+        ]
+      },
+      {
+        "title": "Ejemplo",
+        "paragraphs": [
+          "Si pierdes un dado gris, que cuesta 0, puedes ganar un dado que cueste hasta 3 monedas."
+        ]
+      },
+      {
+        "title": "Dado rosa · pierde 1 movimiento",
+        "paragraphs": [
+          "Si usas un dado rosa que muestra el símbolo especial, debes perder 1 movimiento en tu paso Mover, antes de mover tu corredor, aunque esta carta no tenga un efecto propio para el símbolo especial. Esta pérdida no puede dejarte por debajo de 0.",
+          "El movimiento que usas antes de Mover, como el de Intoxicated Cheese o The Honorable Feathers McDoo, no se reduce: la pérdida llega en tu paso Mover."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      9
+    ],
+    "fowlPlayPages": [
+      4,
+      1
+    ],
+    "translationPage": null
+  },
+  "justice-poopin-peggy": {
+    "sections": [
+      {
+        "title": "Correr",
+        "paragraphs": [
+          "Si usas este dado, debes ganar 1 dado gris si queda alguno y colocarlo en tu Descarte. Además, gana 4 monedas."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null
+  },
+  "the-honorable-birdy-mcbirdface": {
+    "sections": [
+      {
+        "title": "Ahora",
+        "paragraphs": [
+          "Al llevar este símbolo a la zona activa, gana 2 créditos."
+        ]
+      },
+      {
+        "title": "Correr",
+        "paragraphs": [
+          "Gana 2 monedas."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null
+  },
+  "the-honorable-feathers-mcdoo": {
+    "sections": [
+      {
+        "title": "Ahora · movimiento inmediato",
+        "paragraphs": [
+          "Al llevar este símbolo a la zona activa, gana 1 movimiento y úsalo en ese momento.",
+          "Si con él llegas a una casilla de premio, ganas ese premio inmediatamente. Debes entrar en una casilla nueva: no puedes usar el movimiento para quedarte en la misma y cobrarla otra vez.",
+          "Si terminas tu paso Mover en esa casilla, puedes volver a ganar su premio.",
+          "Si usas dados rosas con símbolo especial, su pérdida de movimiento se aplica en tu paso Mover, no ahora (Fowl Play, p. 1)."
+        ]
+      },
+      {
+        "title": "Correr",
+        "paragraphs": [
+          "Gana 3 monedas."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      12,
+      9
+    ],
+    "fowlPlayPages": [
+      4,
+      1
+    ],
+    "translationPage": null
+  },
+  "the-honorable-pigeoty-wigeoty": {
+    "sections": [
+      {
+        "title": "Correr",
+        "paragraphs": [
+          "Gana 3 monedas y 1 crédito por cada dado rojo en tu zona activa.",
+          "Para comprobar los colores, cuenta cualquier dado en tu zona activa, incluso si está mostrando una cara vacía."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null
+  },
+  "justice-flappy-pants": {
+    "sections": [
+      {
+        "title": "Activo · tras cada habilidad Ahora",
+        "paragraphs": [
+          "Mientras este dado esté en tu zona activa, cada vez que uses una habilidad Ahora, tira 1 dado de tu zona de robo.",
+          "El «+ tirar» de la carta usa el icono del paso Tirar (p. 10): elige esa cantidad de dados de tu zona de robo y tíralos, como hace Dugout.",
+          "Si no quedan suficientes dados en Robo, pasa primero los de Descarte a Robo y continúa eligiendo.",
+          "Esta tirada adicional no es presionar: no puedes fallar con ella. Los éxitos van a la zona activa y los resultados vacíos permanecen en Tirar. Resuelve normalmente las habilidades Ahora que aparezcan."
+        ]
+      },
+      {
+        "title": "Correr",
+        "paragraphs": [
+          "Gana 3 monedas."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      14,
+      13,
+      10,
+      9
+    ],
+    "fowlPlayPages": [],
+    "translationPage": null,
+    "sourceDecision": "Interpretación propia: el reglamento de Fowl Play no define el símbolo «+ tirar». Se resuelve como las tiradas adicionales del juego base (Dugout, p. 14) porque usa el símbolo del paso Tirar (p. 10)."
+  },
+  "decision-pigeon": {
+    "sections": [
+      {
+        "title": "Correr · salto junto a una línea roja",
+        "paragraphs": [
+          "Una vez por paso Mover, si tu corredor está junto a una línea roja, puedes moverlo a cualquier casilla que también esté junto a esa línea y del mismo lado.",
+          "No puedes usarlo para cruzar al otro lado de la línea roja. Puedes entrar en una casilla de agua, de premio o de peligro."
+        ]
+      },
+      {
+        "title": "Correr",
+        "paragraphs": [
+          "Gana 3 monedas."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      12,
+      9
+    ],
+    "fowlPlayPages": [
+      4
+    ],
+    "translationPage": null
+  },
+  "tyrannical-justice-coo": {
+    "sections": [
+      {
+        "title": "Activo · tras cada habilidad Ahora",
+        "paragraphs": [
+          "Mientras este dado esté en tu zona activa, cada vez que uses una habilidad Ahora, gana también 2 movimientos y úsalos en ese momento.",
+          "Si usas dados rosas con símbolo especial, su pérdida de movimiento se aplica en tu paso Mover, no ahora (Fowl Play, p. 1)."
+        ]
+      },
+      {
+        "title": "Correr",
+        "paragraphs": [
+          "Gana 3 monedas."
+        ]
+      }
+    ],
+    "rulebookPages": [
+      9
+    ],
+    "fowlPlayPages": [
+      1
+    ],
+    "translationPage": null
   }
 }

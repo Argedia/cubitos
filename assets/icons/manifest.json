@@ -14,6 +14,13 @@
     "mask": 1127
   },
   {
+    "file": "hand.png",
+    "source": "Cubitos_BaseGame_Rulebook-lowrez.pdf",
+    "page": 10,
+    "xref": 1132,
+    "mask": 1131
+  },
+  {
     "file": "movement.svg",
     "source": "Cubitos_BaseGame_Rulebook-lowrez.pdf",
     "page": 9,
@@ -144,5 +151,31 @@
       423.4084167480469
     ],
     "type": "original vector paths"
+  },
+  {
+    "file": "ability-pink.svg",
+    "source": "Cubitos_FowlPlay_Rulebook-v4-0.pdf",
+    "page": 2,
+    "bounds": [
+      679.5863647460938,
+      200.7135009765625,
+      693.868408203125,
+      219.3314971923828
+    ],
+    "type": "original vector paths",
+    "recolor": "#030404"
+  },
+  {
+    "file": "ability-aqua.svg",
+    "source": "Cubitos_FowlPlay_Rulebook-v4-0.pdf",
+    "page": 2,
+    "bounds": [
+      754.75634765625,
+      203.551025390625,
+      769.8504028320312,
+      219.36459350585938
+    ],
+    "type": "original vector paths",
+    "recolor": "#030404"
   }
 ]

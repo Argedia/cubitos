@@ -322,10 +322,11 @@ h1 em {
   position: absolute;
   z-index: 3;
   top: calc(100% + 6px);
-  left: 0;
+  right: 0;
   display: grid;
   gap: 2px;
   min-width: 180px;
+  max-width: calc(100vw - 24px);
   padding: 7px;
   background: #fffef9;
   border: 1px solid #c7d2c2;
@@ -462,6 +463,12 @@ h1 em {
   background: #eee9da;
   color: #78623e;
 }
+.phase .rule-icon {
+  width: 13px;
+  height: 13px;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
 .phase-ahora {
   background: #fae6d7;
   color: #955224;
@@ -542,14 +549,65 @@ dialog::backdrop {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   margin-bottom: 12px;
 }
+/* Sticky top bar: label (or title, once scrolled) and the close button. */
+dialog {
+  --dialog-pad-top: 28px;
+}
+dialog .dialog-top {
+  position: sticky;
+  top: calc(-1 * var(--dialog-pad-top));
+  z-index: 2;
+  margin-top: calc(-1 * var(--dialog-pad-top));
+  padding-top: var(--dialog-pad-top);
+  padding-bottom: 6px;
+  background: #fffef9;
+  transition: box-shadow 0.15s;
+}
+dialog.scrolled .dialog-top {
+  box-shadow: 0 1px 0 #dbe0d4;
+}
+.dialog-label {
+  min-width: 0;
+}
+.dialog-title {
+  display: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 17px;
+}
+dialog.show-title .dialog-title {
+  display: block;
+}
+dialog.show-title .dialog-label .eyebrow {
+  display: none;
+}
 .icon-button {
-  font-size: 28px;
-  background: #eef0e7;
-  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
   width: 44px;
   height: 44px;
+  margin-right: -10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #63715e;
+}
+.icon-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.icon-button:hover {
+  background: #eef0e7;
+  color: #183f3a;
 }
 .selector-heading,
 .detail-heading {
@@ -923,7 +981,99 @@ main {
   font-size: 24px;
   line-height: 1.2;
   letter-spacing: -0.03em;
+  margin: 0;
+}
+.setup-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   margin: 0 0 14px;
+}
+.edition-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 12px 4px 6px;
+  border: 1px solid #d5ddcd;
+  border-radius: 999px;
+  background: #fffef9;
+  cursor: pointer;
+}
+.edition-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.switch-track {
+  position: relative;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: #c9d1c4;
+  transition: background 0.15s;
+}
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(26, 56, 43, 0.3);
+  transition: transform 0.15s;
+}
+.edition-switch input:checked + .switch-track {
+  background: #b84a86;
+}
+.edition-switch input:checked + .switch-track::after {
+  transform: translateX(16px);
+}
+.edition-switch input:focus-visible + .switch-track {
+  outline: 2px solid #214e43;
+  outline-offset: 2px;
+}
+.switch-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.switch-label strong {
+  font-size: 15px;
+}
+.switch-label small {
+  font-size: 12px;
+  color: #63715e;
+}
+.edition-tag {
+  color: #9a3b70;
+  font-weight: 700;
+}
+.help-section {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid #d5ddcd;
+}
+.timing-help h3 .dice {
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+}
+.original-text {
+  font-style: italic;
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch-track,
+  .switch-track::after {
+    transition: none;
+  }
 }
 .preset-group {
   margin: 0 0 18px;
@@ -973,6 +1123,50 @@ main {
 }
 .custom-choice {
   background: #e8ecdf;
+}
+.saved-game {
+  position: relative;
+  display: grid;
+}
+.saved-game .preset-option {
+  padding-right: 46px;
+}
+.delete-saved {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #63715e;
+  font-size: 22px;
+  cursor: pointer;
+}
+.delete-saved:hover {
+  background: #eef0e7;
+  color: #8a2f2f;
+}
+.bar-actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+}
+.save-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+}
+.delete-game {
+  color: #8a2f2f;
+}
+.save-icon.saved svg {
+  fill: currentColor;
 }
 .source-link {
   font-size: 14px;
@@ -1199,8 +1393,7 @@ footer div {
   cursor: not-allowed;
 }
 .share-icon svg,
-.menu-control summary svg,
-.edit-selection svg {
+.menu-control summary svg {
   width: 17px;
   height: 17px;
   fill: none;
@@ -1239,22 +1432,6 @@ footer div {
 .preset-actions {
   min-width: 0;
 }
-.edit-selection {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 36px;
-  padding: 7px 1px;
-  border: 0;
-  background: transparent;
-  color: #49695e;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 750;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
 .table-controls {
   flex: 0 0 auto;
   gap: 7px;
@@ -1276,4 +1453,204 @@ footer div {
   .preset-context {
     padding-top: 13px;
   }
+}
+.lock-selection {
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.custom-setup {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 4px;
+  padding: 12px;
+  background: #fffef9;
+  border: 1px solid #d5ddcd;
+  border-radius: 10px;
+}
+.setup-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.setup-label {
+  min-width: 52px;
+  font-weight: 750;
+  color: #214e43;
+}
+.setup-hint {
+  flex-basis: 100%;
+  color: #5c6c65;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.setup-hint a {
+  color: #214e43;
+}
+.custom-setup select {
+  min-height: 40px;
+  min-width: 0;
+  flex: 1 1 110px;
+  padding: 6px 10px;
+  border: 1px solid #c7d2c2;
+  border-radius: 8px;
+  background: #fff;
+  color: #24463d;
+  font: inherit;
+  font-size: 15px;
+}
+.custom-setup .text-button {
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid #b9c7b2;
+  border-radius: 8px;
+  background: #e8efdf;
+  color: #214e43;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.custom-setup .text-button:hover {
+  background: #dce7d1;
+}
+/* Phones: every dialog is a bottom sheet (grab bar, swipe down to close). */
+@media (max-width: 760px) {
+  dialog,
+  .drawer {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    height: auto;
+    max-height: 94dvh;
+    margin: 0;
+    padding: 12px 20px max(28px, env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 16px 16px 0 0;
+  }
+  /* The grab bar lives in the pinned top bar, so it never scrolls away. */
+  dialog .dialog-top::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    background: #b9c2b3;
+    transform: translateX(-50%);
+  }
+  dialog[open] {
+    animation: sheet-up 0.22s ease-out;
+  }
+  dialog.selector-sheet {
+    height: 92dvh;
+  }
+  dialog {
+    --dialog-pad-top: 0px;
+    padding-top: 0;
+  }
+  dialog .dialog-top {
+    padding-top: 18px;
+    margin-bottom: 8px;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    animation: none;
+  }
+}
+/* The top bar stays visible while scrolling; its background spans the page. */
+html {
+  scroll-padding-top: 72px;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #f6f4ed;
+  box-shadow: 0 0 0 100vmax #f6f4ed;
+  clip-path: inset(0 -100vmax);
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 600px) {
+  .topbar-actions .help-button + .help-button::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 16px;
+    margin-right: 10px;
+    vertical-align: -3px;
+    background: #c9d1c0;
+  }
+}
+/* "Tu turno": both phases of a round. */
+.turn-phase {
+  margin: 22px 0 0;
+  padding: 16px 18px 6px;
+  border-radius: 14px;
+  background: #f1f3ea;
+  border-left: 4px solid #4f8a5b;
+}
+.turn-run {
+  border-left-color: #b8503c;
+}
+.turn-phase h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+.turn-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.turn-steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.turn-number {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fffef9;
+  border: 1px solid #c9d1c0;
+  font-weight: 700;
+  font-size: 14px;
+}
+.turn-steps p,
+.turn-note,
+.turn-order {
+  margin: 2px 0 0;
+  font-size: 15px;
+}
+.turn-note {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fffef9;
+}
+.turn-order {
+  margin-top: 12px;
+  color: #63715e;
 }

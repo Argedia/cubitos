@@ -1,5 +1,8 @@
 """Curated integrated Spanish consultations, not concatenated source excerpts.
 Primary: Cubitos rulebook pp. 9, 11, 13–17. Secondary: supplied Spanish effects.
+Fowl Play cards have no supplied translation: their primary source is the
+Fowl Play rulebook (pp. 1, 4) plus the base rules; the card text in
+src/data/fowl-play-cards.json is our own translation of the printed cards.
 Each entry records its sources; the original card transcriptions stay untouched.
 Run after extract_content.py. No dependencies beyond Python's standard library.
 """
@@ -8,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 cards = json.loads((ROOT/'src/data/cards.json').read_text(encoding='utf-8'))
+fowl_cards = json.loads((ROOT/'src/data/fowl-play-cards.json').read_text(encoding='utf-8'))
 entries = {}
 
 def section(title, *paragraphs):
@@ -177,7 +181,118 @@ put('fat-cat',[17,13,9],
 put('dope-cat',[17,13,9],
     section('Correr · comprueba los colores', 'Con al menos 1 dado café en Activa, puedes ganar 2 monedas. Con al menos 1 dado verde en Activa, puedes ganar 3 monedas.', 'Si tienes ambos colores, puedes usar ambos beneficios y ganar 5 monedas. Varios dados del mismo color no multiplican su beneficio.', active_colors))
 
-assert set(entries) == {c['id'] for c in cards}, ({c['id'] for c in cards} - set(entries))
+# --- Fowl Play -------------------------------------------------------------
+def put_fowl(id, fowl_pages, base_pages, *sections, decision=None):
+    assert any(c['id'] == id for c in fowl_cards), id
+    entries[id] = dict(sections=list(sections), rulebookPages=base_pages, fowlPlayPages=fowl_pages, translationPage=None)
+    if decision: entries[id]['sourceDecision'] = decision
+
+roll_symbol = 'El «+ tirar» de la carta usa el icono del paso Tirar (p. 10): elige esa cantidad de dados de tu zona de robo y tíralos, como hace Dugout.'
+roll_decision = 'Interpretación propia: el reglamento de Fowl Play no define el símbolo «+ tirar». Se resuelve como las tiradas adicionales del juego base (Dugout, p. 14) porque usa el símbolo del paso Tirar (p. 10).'
+hand_token = 'Cada ficha de mano aumenta en 1 tu cantidad de robo de forma permanente (p. 11); al descartarla pierdes ese aumento. Si no tienes fichas de mano, solo puedes elegir la primera opción.'
+pink_power = section('Dado rosa · pierde 1 movimiento', 'Si usas un dado rosa que muestra el símbolo especial, debes perder 1 movimiento en tu paso Mover, antes de mover tu corredor, aunque esta carta no tenga un efecto propio para el símbolo especial. Esta pérdida no puede dejarte por debajo de 0.', 'El movimiento que usas antes de Mover, como el de Intoxicated Cheese o The Honorable Feathers McDoo, no se reduce: la pérdida llega en tu paso Mover.')
+pink_later = 'Si usas dados rosas con símbolo especial, su pérdida de movimiento se aplica en tu paso Mover, no ahora (Fowl Play, p. 1).'
+free_tray_roll = 'Toma gratis ese dado de su reserva y tíralo en tu zona de tirar: es una tirada libre solo con ese dado y no puedes fallar con ella. Si sale éxito, muévelo a tu zona activa.'
+power_also = 'Como cualquier símbolo especial, también cuenta como el símbolo normal de esta carta (p. 9).'
+lose_if_bust = 'Si fallaste y este dado pasó a Descarte, su habilidad Correr no se resuelve y no lo pierdes por ella.'
+
+def roll_section(title, first):
+    return section(title, first, roll_symbol, refill, extra_roll)
+
+put_fowl('mine-mine', [4], [14, 13, 9],
+    section('Activo · símbolo especial', 'Cada símbolo especial de esta carta en tu zona activa vale 2 espadas.'),
+    section('Correr · comparar espadas', sword_comparison(tie=True), 'Si te corresponde, mira el dado de jugador inicial de esta ronda y gana 4 veces el premio que muestre. Si muestra un éxito, también debes perder 1 dado rojo y devolverlo a su reserva.', 'Si el dado de jugador inicial muestra una cara vacía, no ganas nada, pero tampoco pierdes el dado rojo. Aunque quien tiene el dado de jugador inicial falle, puedes usar esta habilidad si el dado muestra un éxito.'),
+    section('Ejemplo', 'Si el dado de jugador inicial muestra 1 crédito, ganas 4 créditos y pierdes 1 dado rojo.'))
+put_fowl('take-that', [4], [14, 13, 9],
+    section('Correr · comparar espadas', sword_comparison(tie=True), 'Si te corresponde, gana 1 ficha de mano y 3 créditos, y elige a un rival: debe darte uno de sus dados.', red_loss()),
+    section('El dado que recibes', 'Quien te da el dado lo elige y puede tomarlo de cualquiera de sus zonas; lo coloca en tu Descarte. Si está en su zona activa, puede usarlo antes de dártelo.', 'Nadie puede darte el dado de jugador inicial.'))
+put_fowl('one-two-munch', [], [14, 13, 10, 9],
+    roll_section('Ahora · tirada adicional', 'Al llevar este símbolo a la zona activa, elige: tirar 1 dado de tu zona de robo, o tirar 2 dados grises de tu zona de robo.'),
+    decision=roll_decision)
+put_fowl('this-is-a-beaver', [], [14, 13, 12, 10, 9],
+    roll_section('Ahora · tirada adicional', 'Al llevar este símbolo a la zona activa, tira 1 dado de tu zona de robo. Si tu corredor está en una casilla de premio, tira 2 dados más: 3 en total.'),
+    decision=roll_decision)
+put_fowl('mucheesem', [], [11, 9],
+    section('Correr', 'Gana 1 movimiento y 1 moneda.'),
+    section('Correr · símbolo especial', 'Con el símbolo especial, también ganas 1 ficha de mano: tu cantidad de robo aumenta en 1 de forma permanente (p. 11).', power_also))
+put_fowl('intoxicated-cheese', [4, 1], [15, 9],
+    section('Ahora · movimiento inmediato', 'Al llevar este símbolo a la zona activa, gana 1 movimiento por cada color diferente de tus dados activos y úsalos en ese momento para mover tu corredor.', 'El amarillo de este dado cuenta como uno de los colores. Gris claro y gris oscuro cuentan juntos como un solo color. El dado de jugador inicial cuenta como un color propio.', active_colors, pink_later))
+put_fowl('pinowple', [4], [15, 9],
+    section('Activo · protege tu próxima presión', 'Usa este dado: la próxima vez que presiones esta ronda, no puedes fallar.'),
+    section('Ahora · símbolo especial', 'Con el símbolo especial, repite inmediatamente cualquier habilidad Ahora de otro dado de tu zona activa, antes de volver a presionar.', power_also))
+put_fowl('benjamin-the-pineapple', [], [15, 9],
+    section('Activo · vuelve a tirarlo', 'Si presionas, puedes mover primero este dado de tu zona activa a tu zona de tirar para incluirlo en la tirada.'),
+    section('Ahora · símbolo especial', 'Con el símbolo especial, al llevar este dado a la zona activa, mueve 1 dado gris de tu zona de tirar a tu zona activa y déjalo con la cara que prefieras.', 'Si no quedan dados grises en Tirar, no hay efecto.', power_also))
+put_fowl('shama-llama-ding-dong', [], [9],
+    section('Correr · cuenta colores distintos', 'Gana 1 moneda por cada color diferente entre los dados de tu zona activa.', 'No cuentan el azul (tampoco el de este dado), el gris ni el dado de jugador inicial.', active_colors))
+put_fowl('mo-llama', [4], [9],
+    section('Correr · cuenta tus símbolos', 'Cuenta los símbolos de este color en tu zona activa y gana un único premio según el total.', '1 símbolo: 2 monedas. 2 símbolos: 3 créditos y 2 movimientos. 3 símbolos: 6 créditos y 4 movimientos.', 'Con 4 o más símbolos no ganas nada por los dados azules. Después de resolver el premio, todos tus dados azules se consideran usados.'),
+    section('Ejemplo', 'Con 2 símbolos en tu zona activa ganas 3 créditos y 2 movimientos, y ambos dados quedan usados.'))
+put_fowl('scrappy-dino', [], [11, 9],
+    section('Correr · elige un beneficio', 'Por cada dado que uses, elige: ganar 3 movimientos, o descartar 1 ficha de mano para ganar 6 movimientos.', hand_token))
+put_fowl('big-dinosaur', [], [9], section('Correr', 'Gana 5 movimientos.'))
+put_fowl('fluffy', [4], [9],
+    section('Ahora · tirada gratuita', 'Si decides usar esta habilidad, debes hacerlo en el momento en que sale el símbolo.', 'Elige un dado rosa o turquesa. ' + free_tray_roll, 'La carta no pide devolver el dado obtenido: lo conservas.'),
+    section('Correr · pérdida obligatoria', 'Durante Correr debes perder este dado café y devolverlo a su reserva.', 'Si fallas durante tu fase de Tirar, este dado pasa a Descarte y no puedes usar su habilidad Correr; por eso no lo pierdes.'))
+put_fowl('smart-pup', [], [14, 13, 10, 9],
+    roll_section('Ahora · tirada adicional', 'Al llevar este símbolo a la zona activa, tira 1 dado de tu zona de robo.'),
+    section('Correr', 'Gana 1 moneda.', 'Si después compras 2 dados en el paso Comprar, debes perder este dado y devolverlo a su reserva.', lose_if_bust),
+    decision=roll_decision)
+put_fowl('scrappy-cat', [], [11, 9],
+    section('Correr · elige un beneficio', 'Por cada dado que uses, elige: ganar 1 movimiento, o descartar 1 ficha de mano para ganar 1 dado cualquiera de las reservas y colocarlo en tu Descarte.', hand_token))
+put_fowl('cat-now', [], [9],
+    section('Ahora · elige un beneficio', 'Al llevar este símbolo a la zona activa, elige: ganar 1 crédito, o mover 1 dado que no sea blanco de tu zona de tirar a tu zona activa y dejarlo con la cara que prefieras.', 'Si eliges una cara con habilidad Ahora, puedes resolverla inmediatamente. Si no quedan en Tirar dados que no sean blancos, solo puedes ganar el crédito.'))
+
+put_fowl('much-munch', [1], [14, 13, 10, 9],
+    roll_section('Activo · cada dado rojo', 'Mientras este dado esté en tu zona activa, cada vez que llegue a ella un dado rojo, gana 1 crédito y tira 2 dados de tu zona de robo. Los dados rojos que ya estaban en tu zona activa no cuentan.'),
+    pink_power, decision=roll_decision)
+put_fowl('vant-to-roll-zee-dice', [4, 1], [9],
+    section('Activo · al presionar con éxito', 'Cada vez que presiones y no falles, mueve 1 dado blanco o gris de tu zona de tirar a tu zona activa y déjalo con la cara que prefieras.', 'Si no te quedan dados blancos ni grises en Tirar, no tiene efecto.'),
+    pink_power)
+put_fowl('nom-nom', [4, 1], [9],
+    section('Ahora · gana un dado café', 'Al llevar este símbolo a la zona activa, gana 1 dado café de su reserva y colócalo en tu zona de tirar. La carta no pide devolverlo: lo conservas.', 'Por analogía con Fluffy y Pink Undead, que usan la misma expresión: lo tiras en una tirada libre solo con ese dado, sin poder fallar, y si sale éxito lo mueves a tu zona activa.'),
+    pink_power,
+    decision='El reglamento de Fowl Play no aclara esta carta. «Colocarlo en tu zona de tirar» se resuelve como en Fluffy y Pink Undead (p. 4), que usan la misma expresión.')
+put_fowl('water-lover', [4, 1], [12, 9],
+    section('Ahora · créditos y agua', 'Al llevar este símbolo a la zona activa, gana 1 crédito.', 'Si tu corredor está junto a una casilla de agua, puedes moverlo a esa casilla y ganar 2 créditos más. Si no estás junto al agua o decides no entrar, no ganas los 2 créditos adicionales.'),
+    pink_power)
+put_fowl('fowl-being', [1], [14, 13, 10, 9],
+    section('Activo · grises que dan créditos', 'Mientras este dado esté en tu zona activa, tus dados grises te dan créditos en lugar de monedas esta ronda.'),
+    roll_section('Ahora · símbolo especial', 'Con el símbolo especial, al llevar este dado a la zona activa, tira también 2 dados de tu zona de robo.'),
+    pink_power,
+    decision='El reglamento de Fowl Play (p. 3) llama a esta carta «Foul Being»; se usa el nombre impreso en la carta. ' + roll_decision)
+put_fowl('pink-undead', [4, 1], [9],
+    section('Ahora · dado rojo prestado', 'Si decides usar esta habilidad, debes hacerlo en el momento en que sale el símbolo.', free_tray_roll, 'Al final de la ronda debes devolver ese dado rojo a su reserva. Si fallas, pasa a Descarte como de costumbre y aun así lo devuelves al final de la ronda.'),
+    section('Ahora · símbolo especial', 'Con el símbolo especial, también ganas 1 espada.', power_also),
+    pink_power)
+put_fowl('count-flapula', [4, 1], [9],
+    section('Correr · cambia un dado', 'Pierde 1 dado de cualquiera de tus zonas y devuélvelo a su reserva. Después gana 1 dado que cueste hasta 3 monedas más que el perdido y colócalo en tu Descarte.', 'Este dado no cuenta para el límite de 2 compras de la ronda, y después puedes comprar otro dado del mismo color.', 'No puedes perder el dado de jugador inicial.'),
+    section('Ejemplo', 'Si pierdes un dado gris, que cuesta 0, puedes ganar un dado que cueste hasta 3 monedas.'),
+    pink_power)
+
+put_fowl('justice-poopin-peggy', [], [9],
+    section('Correr', 'Si usas este dado, debes ganar 1 dado gris si queda alguno y colocarlo en tu Descarte. Además, gana 4 monedas.'))
+put_fowl('the-honorable-birdy-mcbirdface', [], [9],
+    section('Ahora', 'Al llevar este símbolo a la zona activa, gana 2 créditos.'),
+    section('Correr', 'Gana 2 monedas.'))
+put_fowl('the-honorable-feathers-mcdoo', [4, 1], [12, 9],
+    section('Ahora · movimiento inmediato', 'Al llevar este símbolo a la zona activa, gana 1 movimiento y úsalo en ese momento.', 'Si con él llegas a una casilla de premio, ganas ese premio inmediatamente. Debes entrar en una casilla nueva: no puedes usar el movimiento para quedarte en la misma y cobrarla otra vez.', 'Si terminas tu paso Mover en esa casilla, puedes volver a ganar su premio.', pink_later),
+    section('Correr', 'Gana 3 monedas.'))
+put_fowl('the-honorable-pigeoty-wigeoty', [], [9],
+    section('Correr', 'Gana 3 monedas y 1 crédito por cada dado rojo en tu zona activa.', active_colors))
+put_fowl('justice-flappy-pants', [], [14, 13, 10, 9],
+    roll_section('Activo · tras cada habilidad Ahora', 'Mientras este dado esté en tu zona activa, cada vez que uses una habilidad Ahora, tira 1 dado de tu zona de robo.'),
+    section('Correr', 'Gana 3 monedas.'),
+    decision=roll_decision)
+put_fowl('decision-pigeon', [4], [12, 9],
+    section('Correr · salto junto a una línea roja', 'Una vez por paso Mover, si tu corredor está junto a una línea roja, puedes moverlo a cualquier casilla que también esté junto a esa línea y del mismo lado.', 'No puedes usarlo para cruzar al otro lado de la línea roja. Puedes entrar en una casilla de agua, de premio o de peligro.'),
+    section('Correr', 'Gana 3 monedas.'))
+put_fowl('tyrannical-justice-coo', [1], [9],
+    section('Activo · tras cada habilidad Ahora', 'Mientras este dado esté en tu zona activa, cada vez que uses una habilidad Ahora, gana también 2 movimientos y úsalos en ese momento.', pink_later),
+    section('Correr', 'Gana 3 monedas.'))
+
+all_ids = {c['id'] for c in cards + fowl_cards}
+assert set(entries) == all_ids, (all_ids - set(entries))
 assert all(e['sections'] and all(s['paragraphs'] for s in e['sections']) for e in entries.values())
 (ROOT/'src/data/consultations.json').write_text(json.dumps(entries,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(f'{len(entries)} integrated consultations generated.')

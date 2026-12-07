@@ -74,8 +74,10 @@ test("unquantified resources, fans and special abilities use original icons", ()
   );
 });
 test("all card rule renderings retain their text through accessible icon names", () => {
-  const cards = JSON.parse(
-    readFileSync(new URL("../src/data/cards.json", import.meta.url), "utf8"),
+  const cards = ["cards.json", "fowl-play-cards.json"].flatMap((file) =>
+    JSON.parse(
+      readFileSync(new URL(`../src/data/${file}`, import.meta.url), "utf8"),
+    ),
   );
   for (const card of cards)
     for (const key of ["summary", "text", "note"]) {
@@ -114,4 +116,32 @@ test("translated effects remain grouped by their repeated timing headings", () =
     effectLines(beaver).map((line) => line.phase),
     ["Ahora", "Correr"],
   );
+});
+
+test("Fowl Play dice, hand tokens and colors render with original icons", () => {
+  const html = summaryWithIcons(
+    "Gana 1 dado rosa o turquesa y descarta 1 ficha de mano; recibes las fichas de mano.",
+    "pink",
+  );
+  for (const file of ["ability-pink.svg", "ability-aqua.svg", "hand.png"])
+    assert.ok(html.includes(file), file);
+  assert.match(html, /<span class="rule-quantity">1 <img[^>]*hand.png/);
+  assert.match(dice({ id: "aqua", name: "Turquesa" }), /ability-aqua.svg/);
+  for (const file of ["ability-pink.svg", "ability-aqua.svg", "hand.png"])
+    assert.ok(existsSync(new URL(`../assets/icons/${file}`, import.meta.url)));
+});
+
+test("special-symbol effects show the power symbol instead of a text label", async () => {
+  const { cardSlot } = await import("../src/views.js");
+  const cards = JSON.parse(
+    readFileSync(new URL("../src/data/cards.json", import.meta.url), "utf8"),
+  );
+  const babe = cards.find((card) => card.id === "the-babe");
+  const html = cardSlot({ id: "orange", name: "Naranja", color: "#c96c2d" }, babe);
+  // Inside the colored timing badge, before the timing word, as on the cards.
+  assert.match(
+    html,
+    /<span class="phase phase-correr"><img class="rule-icon" src="\.\/assets\/icons\/power\.svg" alt="símbolo especial"[^>]*>Correr<\/span>/,
+  );
+  assert.doesNotMatch(html, /Especial:/);
 });

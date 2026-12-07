@@ -8,6 +8,7 @@ for (const file of [
   "assets",
   "Cubitos_BaseGame_Rulebook_Optimized.pdf",
   "Cubitos_Traduccion_cartas.pdf",
+  "Cubitos_FowlPlay_Rulebook-v4-0.pdf",
 ]) {
   await cp(file, `dist/${file}`, { recursive: true });
 }

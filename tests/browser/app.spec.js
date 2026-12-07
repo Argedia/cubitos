@@ -9,14 +9,22 @@ test("select, share in a fresh browser, read full text and restore history", asy
   await page.locator('[data-preset="race-1"]').click();
   await expect(page).toHaveURL(/#p1=race-1$/);
   await expect(page.locator('[data-action="choose"]')).toHaveCount(0);
-  await page.getByRole("button", { name: "Editar selección" }).click();
-  await expect(page).toHaveURL(/#c1=00000000$/);
+  await expect(page.locator('[data-action="customize"]')).toHaveCount(0);
+  await page.goto("/#c1=00000000");
+  await expect(page.locator('[data-action="choose"]')).toHaveCount(0);
+  await page.goto("/#c1=_0000000");
   await page
-    .getByRole("button", { name: "Cambiar carta rojo", exact: true })
+    .getByRole("button", { name: "Elegir carta rojo", exact: true })
     .click();
   await page.getByRole("searchbox").fill("Punch");
   await page.locator('[data-action="select"]').click();
   await expect(page).toHaveURL(/#c1=10000000$/);
+  await expect(
+    page.getByRole("button", { name: "Cambiar carta rojo", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Empezar partida" }).click();
+  await expect(page.locator('[data-action="choose"]')).toHaveCount(0);
+  await expect(page.locator('[data-action="lock"]')).toHaveCount(0);
   await page.getByRole("button", { name: "Compartir selección" }).click();
   const link = await page.locator("#share-link").inputValue();
   const context = await browser.newContext();
@@ -38,10 +46,13 @@ test("select, share in a fresh browser, read full text and restore history", asy
   );
   await context.close();
   await page.getByRole("button", { name: "Cerrar", exact: true }).click();
-  await page.goBack();
-  await expect(page).toHaveURL(/#c1=00000000$/);
   await page.reload();
   await expect(page.locator(".card-slot.chosen")).toHaveCount(8);
+  await expect(page.locator('[data-action="choose"]')).toHaveCount(0);
+  await page.goBack();
+  await expect(page).toHaveURL(/#c1=_0000000$/);
+  await expect(page.locator(".card-slot.chosen")).toHaveCount(7);
+  await expect(page.locator('[data-action="choose"]')).toHaveCount(8);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -58,7 +69,7 @@ test("select, share in a fresh browser, read full text and restore history", asy
 test("consultation integrates the effect, example and manual sources without a second clarification block", async ({
   page,
 }) => {
-  await page.goto("/#p1=race-4");
+  await page.goto("/#p1=race-2");
   await page
     .getByRole("button", {
       name: "Ver regla completa de The Big Cheese",
@@ -146,7 +157,7 @@ test("invalid links show an error and can be replaced with a valid selection", a
   await expect(page.locator(".card-slot")).toHaveCount(0);
   await page.locator('[data-preset="race-1"]').click();
   await expect(page.getByRole("alert")).toHaveCount(0);
-  await page.getByRole("button", { name: "¿Cuándo se activan?" }).click();
+  await page.getByRole("button", { name: "Símbolos y reglas" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).not.toBeVisible();
@@ -188,4 +199,148 @@ test("preset link restores its name and eight cards; custom starts with empty sl
   ).toBeDisabled();
   await page.reload();
   await expect(page.locator(".card-slot.empty")).toHaveCount(8);
+});
+
+test("Fowl Play switch offers Victory Tours, ten-color custom games and own translations", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const edition = page.getByRole("switch", { name: /Fowl Play/ });
+  await expect(edition).not.toBeChecked();
+  await expect(page.locator('[data-preset="cult-of-the-new"]')).toHaveCount(0);
+  await page.locator(".edition-switch").click();
+  await expect(edition).toBeChecked();
+  await expect(page.locator('[data-action="preset"]')).toHaveCount(5);
+  await expect(page.locator('[data-preset="race-1"]')).toHaveCount(0);
+  await expect(page.locator('[data-action="custom"]')).toContainText("10 cartas");
+  await page.locator('[data-action="custom"]').click();
+  await expect(page).toHaveURL(/#c2=__________$/);
+  await expect(page.locator(".card-slot.empty")).toHaveCount(10);
+  await page
+    .getByRole("button", { name: "Elegir carta rojo", exact: true })
+    .click();
+  await expect(page.locator(".selector-option")).toHaveCount(9);
+  await page.getByRole("button", { name: "Cerrar", exact: true }).click();
+
+  await page.reload();
+  await page.getByRole("link", { name: "Cubitos, nueva selección" }).click();
+  await expect(edition).toBeChecked();
+  await page.locator('[data-preset="cult-of-the-new"]').click();
+  await expect(page.locator(".card-slot.chosen")).toHaveCount(10);
+  await expect(page.locator(".preset-context")).toContainText("Pits and Perils");
+  await page
+    .getByRole("button", { name: "Ver regla completa de Water Lover", exact: true })
+    .click();
+  await expect(page.locator(".full-rule")).toContainText("pierde 1 movimiento");
+  await page.locator(".consultation-sources summary").click();
+  await expect(page.locator(".original-text")).toContainText("water space");
+  await expect(
+    page.getByRole("link", { name: "Fowl Play · p. 4 ↗", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /Efecto traducido/ })).toHaveCount(0);
+});
+
+test("custom games mix hand-picked and random cards, and choose or draw a track", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator('[data-action="random"]')).toHaveCount(0);
+  await page.locator('[data-action="custom"]').click();
+  await page
+    .getByRole("button", { name: "Elegir carta rojo", exact: true })
+    .click();
+  await page.getByRole("searchbox").fill("Champion");
+  await page.locator('[data-action="select"]').click();
+  await expect(page).toHaveURL(/#c1=4_______$/);
+  await page.getByRole("button", { name: "Completar al azar" }).click();
+  await expect(page).toHaveURL(/#c1=4[0-6]{7}$/);
+  await expect(page.locator(".card-slot.chosen")).toHaveCount(8);
+  await expect(page.locator(".custom-setup")).toContainText(
+    "perder dados o robar más dados",
+  );
+
+  await page.getByLabel("Pista").selectOption("testing-the-waters");
+  await expect(page).toHaveURL(/#c1=4[0-6]{7}&t=testing-the-waters$/);
+  await page.getByRole("button", { name: "Sortear pista" }).click();
+  await expect(page).toHaveURL(
+    /&t=(nothing-goes-right|ahead-of-the-curve|testing-the-waters|still-waters-run-deep)$/,
+  );
+  await page.getByRole("button", { name: "Sortear de nuevo" }).click();
+  await expect(page).toHaveURL(/#c1=[0-6]{8}&t=/);
+
+  await page.getByRole("button", { name: "Empezar partida" }).click();
+  await expect(page.locator(".custom-setup")).toHaveCount(0);
+  await expect(page.locator(".preset-context")).toContainText("Pista:");
+  await page.reload();
+  await expect(page.locator('[data-action="choose"]')).toHaveCount(0);
+  await expect(page.locator(".preset-context")).toContainText("Pista:");
+
+  await page.goto("/#p1=race-4");
+  await expect(page.locator(".preset-context")).toContainText(
+    "Pista sugerida: Still Waters Run Deep",
+  );
+});
+
+test("started custom games can be saved, renamed, loaded and deleted in this browser", async ({
+  page,
+}) => {
+  await page.goto("/#c1=01234560&t=testing-the-waters");
+  await expect(page.locator('[data-action="lock"]')).toHaveCount(0);
+  await page.getByRole("button", { name: "Guardar partida" }).click();
+  await page.getByLabel("Nombre").fill("Noche de viernes");
+  await page.getByRole("button", { name: "Guardar", exact: true }).click();
+  await expect(page.locator(".selection-status strong")).toHaveText(
+    "Noche de viernes",
+  );
+  await expect(page.locator(".save-icon.saved")).toHaveCount(1);
+
+  await page.getByRole("button", { name: /^Partida guardada/ }).click();
+  await page.getByLabel("Nombre").fill("Viernes");
+  await page.getByRole("button", { name: "Cambiar nombre" }).click();
+  await expect(page.locator(".selection-status strong")).toHaveText("Viernes");
+
+  await page.goto("/");
+  const mine = page.getByRole("region", { name: "Crea tu carrera" });
+  await expect(mine.locator(".preset-option").first()).toContainText(
+    "Personalizada",
+  );
+  await expect(mine).toContainText("Pista: Testing the Waters");
+  await page.locator(".edition-switch").click();
+  await expect(mine.locator(".saved-game")).toHaveCount(0);
+  await expect(mine).toContainText("Personalizada");
+  await page.locator(".edition-switch").click();
+  await mine.getByRole("button", { name: /^Viernes/ }).click();
+  await expect(page).toHaveURL(/#c1=01234560&t=testing-the-waters$/);
+  await expect(page.locator('[data-action="choose"]')).toHaveCount(0);
+
+  await page.goto("/");
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByRole("button", { name: "Borrar Viernes" }).click();
+  await expect(page.locator(".saved-game")).toHaveCount(0);
+
+  await page.goto("/#p1=race-1");
+  await expect(page.locator(".save-icon")).toHaveCount(0);
+  await page.goto("/#c1=0123456_");
+  await expect(page.locator(".save-icon")).toHaveCount(0);
+});
+
+test("Tu turno explains both phases of a round, and the top bar stays visible", async ({
+  page,
+}) => {
+  await page.goto("/#p1=race-2");
+  await page.mouse.wheel(0, 1500);
+  await expect(page.locator(".topbar")).toBeInViewport();
+  await page.getByRole("button", { name: "Tu turno" }).click();
+  const dialog = page.locator("#modal");
+  await expect(dialog.getByRole("heading", { name: "Tu turno" })).toBeVisible();
+  await expect(dialog.locator(".turn-steps li")).toHaveCount(7);
+  await expect(dialog).toContainText("Fase 1 · Tirar");
+  await expect(dialog).toContainText("Fase 2 · Correr");
+  await expect(dialog.locator(".turn-steps strong", { hasText: "presionar" })).toHaveCount(1);
+  await expect(dialog.locator(".turn-steps strong", { hasText: "pasar" })).toHaveCount(1);
+  await expect(dialog).not.toContainText("Fowl Play:");
+  await page.getByRole("button", { name: "Cerrar" }).click();
+  await page.goto("/#p1=do-it-now");
+  await page.getByRole("button", { name: "Tu turno" }).click();
+  await expect(dialog).toContainText("Fowl Play:");
 });

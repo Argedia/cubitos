@@ -1,4 +1,6 @@
-// Transcribed from the supplied rulebook, page 8. Codes follow selection.js.
+// Champion Tours and Tour de Cube: base rulebook, page 8 (eight colors, c1).
+// Victory Tours: Fowl Play rulebook, page 3 (ten colors, c2). Codes follow
+// selection.js; Victory Tours list pink and aqua last.
 export const PRESETS = [
   {
     id: "race-1",
@@ -81,6 +83,52 @@ export const PRESETS = [
     codes: [5, 4, 1, 1, 1, 3, 5, 0],
     track: "Still Waters Run Deep + Testing the Waters",
     note: "Coloca el final de Still Waters Run Deep junto al inicio de Testing the Waters. Empieza en la primera pista y termina en la segunda. Pasar de una a otra cuesta 1 movimiento.",
+  },
+  {
+    id: "cult-of-the-new",
+    summary: "Prueba todas las cartas nuevas",
+    name: "Cult of the New",
+    group: "Victory Tours",
+    edition: "fowl",
+    codes: [8, 8, 7, 7, 7, 7, 8, 7, 3, 2],
+    track: "Pits and Perils",
+  },
+  {
+    id: "do-it-now",
+    summary: "Encadena habilidades Ahora",
+    name: "Do it NOW!",
+    group: "Victory Tours",
+    edition: "fowl",
+    codes: [0, 5, 8, 7, 5, 3, 1, 8, 0, 4],
+    track: "Pits and Perils",
+  },
+  {
+    id: "flying-high",
+    summary: "Dados caros y pérdidas que suman",
+    name: "Flying High",
+    group: "Victory Tours",
+    edition: "fowl",
+    codes: [7, 1, 4, 0, 8, 8, 4, 3, 6, 1],
+    track: "Island Hopper",
+  },
+  {
+    id: "whatevs",
+    summary: "Dados prestados y agua opcional",
+    name: "Whatevs",
+    group: "Victory Tours",
+    edition: "fowl",
+    codes: [2, 4, 0, 8, 2, 7, 7, 4, 1, 5],
+    track: "Pits and Perils",
+  },
+  {
+    id: "grand-birdy-cup-off",
+    summary: "Gestiona muchos dados a la vez",
+    name: "The Grand Birdy Cup Off!",
+    group: "Victory Tours",
+    edition: "fowl",
+    codes: [4, 7, 3, 2, 8, 6, 5, 5, 4, 3],
+    track: "Island Hopper",
+    note: "Maratón opcional: empieza en Island Hopper y termina en Ahead of the Curve. Coloca el final de Island Hopper junto al inicio de Ahead of the Curve. Pasar de una a otra cuesta 1 movimiento.",
   },
 ];
 export function readSetup(hash, decodeSelection) {
