@@ -381,3 +381,16 @@ test("dialogs open with focus on their title, not on the close button", async ({
   await expect(page.locator("#modal h2")).toBeFocused();
   await expect(page.getByLabel("Nombre")).not.toBeFocused();
 });
+
+test("the pinned dialog bar covers the top edge while the content scrolls", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.goto("/#p1=race-4");
+  await page.locator(".card-detail").first().click();
+  const modal = page.locator("#modal");
+  await modal.evaluate((m) => (m.scrollTop = 250));
+  const dialogTop = (await modal.boundingBox()).y;
+  const barTop = (await modal.locator(".dialog-top").boundingBox()).y;
+  expect(Math.abs(barTop - dialogTop)).toBeLessThanOrEqual(2);
+});

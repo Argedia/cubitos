@@ -1577,7 +1577,8 @@ footer div {
   dialog.selector-sheet {
     height: 92dvh;
   }
-  dialog {
+  dialog,
+  dialog.drawer {
     --dialog-pad-top: 0px;
     padding-top: 0;
   }
