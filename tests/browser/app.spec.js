@@ -344,3 +344,21 @@ test("Tu turno explains both phases of a round, and the top bar stays visible", 
   await page.getByRole("button", { name: "Tu turno" }).click();
   await expect(dialog).toContainText("Fowl Play:");
 });
+
+test("Símbolos y reglas shows Fowl Play dice and rules only with the switch on", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Símbolos y reglas/ }).click();
+  const dialog = page.locator("#modal");
+  await expect(dialog.locator(".die-legend > span")).toHaveCount(8);
+  await expect(dialog.locator(".help-section")).toHaveCount(0);
+  await expect(dialog).not.toContainText("Dado rosa");
+  await page.getByRole("button", { name: "Cerrar" }).click();
+
+  await page.locator(".edition-switch").click();
+  await page.getByRole("button", { name: /Símbolos y reglas/ }).click();
+  await expect(dialog.locator(".die-legend > span")).toHaveCount(10);
+  await expect(dialog.locator(".help-section")).toHaveText("Fowl Play");
+  await expect(dialog).toContainText("Dado rosa");
+});
