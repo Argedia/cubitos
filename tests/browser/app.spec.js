@@ -339,10 +339,12 @@ test("Tu turno explains both phases of a round, and the top bar stays visible", 
   await expect(dialog.locator(".turn-steps strong", { hasText: "presionar" })).toHaveCount(1);
   await expect(dialog.locator(".turn-steps strong", { hasText: "pasar" })).toHaveCount(1);
   await expect(dialog).not.toContainText("Fowl Play:");
+  await expect(dialog.locator(".dialog-label .eyebrow")).toHaveText("Ronda · Juego base");
   await page.getByRole("button", { name: "Cerrar" }).click();
   await page.goto("/#p1=do-it-now");
   await page.getByRole("button", { name: "Tu turno" }).click();
   await expect(dialog).toContainText("Fowl Play:");
+  await expect(dialog.locator(".dialog-label .eyebrow")).toHaveText("Ronda · Con Fowl Play");
 });
 
 test("Símbolos y reglas shows Fowl Play dice and rules only with the switch on", async ({
@@ -369,6 +371,7 @@ test("dialogs open with focus on their title, not on the close button", async ({
   await page.goto("/#p1=race-2");
   await page.locator(".card-detail").first().click();
   await expect(page.locator("#modal h2")).toBeFocused();
+  await expect(page.locator("#modal .dialog-label .eyebrow")).toHaveText(/^Carrera 2 · Dado /);
   await page.getByRole("button", { name: "Cerrar" }).click();
 
   await page.goto("/#c1=01234560");

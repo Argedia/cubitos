@@ -36,6 +36,7 @@ import {
 	selectorOptions,
 	ruleIcon,
 	summaryWithIcons,
+	phases,
 } from "./views.js";
 
 const app = document.querySelector("#app");
@@ -314,8 +315,20 @@ function showTurn() {
 		<p class="turn-order">Si alguien quiere esperar, o una bandeja no tiene dados para todos, Mover, Comprar y Descartar se juegan por turnos desde el jugador inicial, en sentido horario.</p>
 		<a class="source-link" href="${PDF.base}#page=11" target="_blank" rel="noopener">Reglamento · p. 11 ↗</a></section>
 		<p class="turn-order"><strong>Final.</strong> Cuando un corredor llega a la meta, se termina la ronda. Si llegan varios, gana quien avance más allá de la salida.</p>`,
+		false,
+		`Ronda · ${editionLabel()}`,
 	);
 }
+
+// Short name of what is on the table: preset, saved game or custom.
+function tableName() {
+	if (preset) return preset.name.split(" · ")[0];
+	return (
+		findSaved(loadSaved(storage), currentHash())?.name ?? "Personalizada"
+	);
+}
+
+const editionLabel = () => (fowlEnabled ? "Con Fowl Play" : "Juego base");
 
 function showSave() {
 	const hash = currentHash();
@@ -325,6 +338,8 @@ function showSave() {
 		`Partida del ${new Date().toLocaleDateString("es", { day: "numeric", month: "short" })}`;
 	openDialog(
 		`<h2>${existing ? "Partida guardada" : "Guardar partida"}</h2><p class="dialog-intro">Se guarda en este navegador, con sus cartas y su pista. La encontrarás en «Crea tu carrera» del menú principal. Para usarla en otro dispositivo, comparte el enlace.</p><form id="save-form"><label class="search-label" for="save-name">Nombre</label><input id="save-name" value="${esc(name)}" maxlength="${NAME_LIMIT}" required autocomplete="off"><div class="save-actions"><button class="button primary" type="submit">${existing ? "Cambiar nombre" : "Guardar"}</button>${existing ? `<button class="text-button delete-game" type="button" data-action="delete-saved" data-hash="${esc(hash)}">Borrar</button>` : ""}</div></form><p id="save-status" class="copy-status" role="status"></p>`,
+		false,
+		`${selection.length} cartas · ${track?.name ?? "Sin pista"}`,
 	);
 	// Ready to type a new name on desktop; on phones it would open the keyboard.
 	if (!existing && matchMedia("(pointer: fine)").matches)
@@ -392,11 +407,11 @@ function notify(message) {
 	toastTimer = setTimeout(() => toast.classList.remove("visible"), 4500);
 }
 
-function openDialog(html, drawer = false) {
+function openDialog(html, drawer = false, label = "") {
 	if (!modal.open) dialogOpener = document.activeElement;
 	modal.className = drawer ? "drawer" : "";
 	modal.style.transform = "";
-	modal.innerHTML = `<div class="dialog-top"><span class="dialog-label"><strong class="dialog-title" aria-hidden="true"></strong></span><button class="icon-button" data-action="close" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>${html}`;
+	modal.innerHTML = `<div class="dialog-top"><span class="dialog-label"><span class="eyebrow">${esc(label)}</span><strong class="dialog-title" aria-hidden="true"></strong></span><button class="icon-button" data-action="close" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>${html}`;
 	// The top bar stays while the text scrolls; it shows the title once the
 	// heading has scrolled away, so the dialog can be closed from anywhere.
 	modal.querySelector(".dialog-title").textContent =
@@ -437,7 +452,9 @@ function openSelector(colorId) {
 	selectorColor = colorsFor(selection).find((color) => color.id === colorId);
 	if (!selectorColor) return;
 	openDialog(
-		`<div class="selector-heading">${dice(selectorColor)}<div><span class="eyebrow">UNA CARTA PARA EL DADO</span><h2>${selectorColor.name}</h2></div></div><label class="search-label" for="card-search">Busca por nombre o efecto</label><input id="card-search" type="search" placeholder="Nombre, movimiento, créditos…" autocomplete="off"><div id="selector-results" class="selector-grid"></div>`,
+		`<div class="selector-heading">${dice(selectorColor)}<div><h2>${selectorColor.name}</h2></div></div><label class="search-label" for="card-search">Busca por nombre o efecto</label><input id="card-search" type="search" placeholder="Nombre, movimiento, créditos…" autocomplete="off"><div id="selector-results" class="selector-grid"></div>`,
+		false,
+		`Elegir carta · ${optionsFor(selectorColor, editionOf(selection)).length} opciones`,
 	);
 	// Fixed height on phones: the sheet does not jump while results filter.
 	modal.classList.add("selector-sheet");
@@ -468,10 +485,11 @@ function showDetail(id) {
 	const color = COLORS.find((color) => color.id === card.color);
 	const consultation = consultations[card.id];
 	openDialog(
-		`<div class="detail-heading" style="--accent:${color.color}">${dice(color)}<div><span class="color-label"><i></i>${color.name} · ${card.cost} monedas</span><h2>${esc(card.name)}</h2></div></div>
+		`<div class="detail-heading" style="--accent:${color.color}">${dice(color)}<div><h2>${esc(card.name)}</h2><span class="detail-chips"><span class="cost-chip" aria-label="Precio: ${card.cost} monedas">${card.cost} ${ruleIcon("monedas")}</span>${phases(card)}${card.expansion ? '<span class="edition-tag">Fowl Play</span>' : ""}</span></div></div>
     <div class="full-rule">${consultation.sections.map((section) => `<section class="consultation-section"><h3>${esc(section.title)}</h3>${section.paragraphs.map((text) => `<p>${summaryWithIcons(text, card.color)}</p>`).join("")}</section>`).join("")}</div>
     ${consultationSources(card, consultation)}`,
 		true,
+		`${tableName()} · Dado ${color.name.toLowerCase()}`,
 	);
 }
 
@@ -503,6 +521,8 @@ function showShare() {
 	const local = ["localhost", "127.0.0.1"].includes(location.hostname);
 	openDialog(
 		`<h2>La misma selección para todos</h2><p class="dialog-intro">Quien abra este enlace verá directamente estas ${selection.length} cartas. No necesita configurar nada.</p><label class="search-label" for="share-link">Enlace de la selección</label><input id="share-link" value="${esc(url)}" readonly><button class="button primary copy-button" data-action="copy">Copiar enlace</button><p id="copy-status" class="copy-status" role="status"></p>${local ? '<p class="local-share-note">Esta dirección solo abre en tu equipo. Para compartir con otras personas, abre la aplicación desde su dirección pública.</p>' : ""}`,
+		false,
+		`${tableName()} · ${selection.length} cartas`,
 	);
 }
 
@@ -586,6 +606,8 @@ const actions = {
 					? `<h3 class="help-section">Fowl Play</h3><div class="timing-help"><h3>${dice(COLORS[8])} Dado rosa</h3><p>Si usas un dado rosa que muestra el símbolo especial, pierdes 1 movimiento en tu paso Mover, antes de mover tu corredor, aunque su carta no tenga efecto especial. No puede dejarte por debajo de 0. El movimiento que usas antes de Mover no se reduce.</p><h3>${dice(COLORS[9])} Dado turquesa</h3><p>Su símbolo «1» te da 1 crédito, que puedes guardar para rondas futuras.</p><h3>+ tirar</h3><p>Algunas cartas muestran «+1» o «+2» con el símbolo de Tirar: elige esa cantidad de dados de tu zona de robo y tíralos, como Dugout. El reglamento de Fowl Play no lo define; es nuestra interpretación.</p><h3>Fosos</h3><p>Son casillas de peligro. Si terminas tu paso Mover en un foso donde no empezaste la ronda, ganas 1 dado gris (claro u oscuro) y lo colocas en tu Descarte. Atravesarlo no tiene efecto.</p></div><a class="source-link" href="${PDF.fowl}#page=1" target="_blank" rel="noopener">Reglamento Fowl Play · p. 1 ↗</a>`
 					: ""
 			}`,
+			false,
+			`Leyenda · ${editionLabel()}`,
 		),
 };
 

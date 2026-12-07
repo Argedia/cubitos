@@ -582,6 +582,34 @@ dialog.scrolled .dialog-top {
 dialog.show-title .dialog-title {
   display: block;
 }
+dialog.show-title .dialog-label .eyebrow {
+  display: none;
+}
+.dialog-label .eyebrow {
+  text-transform: uppercase;
+}
+/* Card heading chips: price, timings and expansion. */
+.detail-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.cost-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border: 1px solid #d5ddcd;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.cost-chip .rule-icon {
+  width: 16px;
+  height: 16px;
+}
 .icon-button {
   display: inline-grid;
   place-items: center;
@@ -1654,4 +1682,8 @@ html {
 /* Dialogs start with focus on their title; it is not a control. */
 dialog h2:focus {
   outline: none;
+}
+/* The context label already separates the card from the top. */
+dialog .detail-heading {
+  margin-top: 12px;
 }
