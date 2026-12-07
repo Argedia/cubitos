@@ -326,7 +326,9 @@ function showSave() {
 	openDialog(
 		`<h2>${existing ? "Partida guardada" : "Guardar partida"}</h2><p class="dialog-intro">Se guarda en este navegador, con sus cartas y su pista. La encontrarás en «Crea tu carrera» del menú principal. Para usarla en otro dispositivo, comparte el enlace.</p><form id="save-form"><label class="search-label" for="save-name">Nombre</label><input id="save-name" value="${esc(name)}" maxlength="${NAME_LIMIT}" required autocomplete="off"><div class="save-actions"><button class="button primary" type="submit">${existing ? "Cambiar nombre" : "Guardar"}</button>${existing ? `<button class="text-button delete-game" type="button" data-action="delete-saved" data-hash="${esc(hash)}">Borrar</button>` : ""}</div></form><p id="save-status" class="copy-status" role="status"></p>`,
 	);
-	modal.querySelector("#save-name").select();
+	// Ready to type a new name on desktop; on phones it would open the keyboard.
+	if (!existing && matchMedia("(pointer: fine)").matches)
+		modal.querySelector("#save-name").select();
 }
 
 function submitSave() {
@@ -394,12 +396,19 @@ function openDialog(html, drawer = false) {
 	if (!modal.open) dialogOpener = document.activeElement;
 	modal.className = drawer ? "drawer" : "";
 	modal.style.transform = "";
-	modal.innerHTML = `<div class="dialog-top"><span class="dialog-label"><span class="eyebrow">CUBITOS · CONSULTA</span><strong class="dialog-title" aria-hidden="true"></strong></span><button class="icon-button" data-action="close" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>${html}`;
+	modal.innerHTML = `<div class="dialog-top"><span class="dialog-label"><strong class="dialog-title" aria-hidden="true"></strong></span><button class="icon-button" data-action="close" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>${html}`;
 	// The top bar stays while the text scrolls; it shows the title once the
 	// heading has scrolled away, so the dialog can be closed from anywhere.
 	modal.querySelector(".dialog-title").textContent =
 		modal.querySelector("h2")?.textContent ?? "";
 	if (!modal.open) modal.showModal();
+	// Start on the title, not on the first button: screen readers announce it,
+	// and no focus ring appears on the close button.
+	const heading = modal.querySelector("h2");
+	if (heading) {
+		heading.tabIndex = -1;
+		heading.focus({ preventScroll: true });
+	}
 	modal.scrollTop = 0;
 	updateDialogTop();
 }

@@ -362,3 +362,19 @@ test("Símbolos y reglas shows Fowl Play dice and rules only with the switch on"
   await expect(dialog.locator(".help-section")).toHaveText("Fowl Play");
   await expect(dialog).toContainText("Dado rosa");
 });
+
+test("dialogs open with focus on their title, not on the close button", async ({
+  page,
+}) => {
+  await page.goto("/#p1=race-2");
+  await page.locator(".card-detail").first().click();
+  await expect(page.locator("#modal h2")).toBeFocused();
+  await page.getByRole("button", { name: "Cerrar" }).click();
+
+  await page.goto("/#c1=01234560");
+  await page.getByRole("button", { name: "Guardar partida" }).click();
+  await page.getByRole("button", { name: "Guardar", exact: true }).click();
+  await page.getByRole("button", { name: "Partida guardada" }).click();
+  await expect(page.locator("#modal h2")).toBeFocused();
+  await expect(page.getByLabel("Nombre")).not.toBeFocused();
+});

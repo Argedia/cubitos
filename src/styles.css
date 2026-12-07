@@ -582,9 +582,6 @@ dialog.scrolled .dialog-top {
 dialog.show-title .dialog-title {
   display: block;
 }
-dialog.show-title .dialog-label .eyebrow {
-  display: none;
-}
 .icon-button {
   display: inline-grid;
   place-items: center;
@@ -1653,4 +1650,8 @@ html {
 .turn-order {
   margin-top: 12px;
   color: #63715e;
+}
+/* Dialogs start with focus on their title; it is not a control. */
+dialog h2:focus {
+  outline: none;
 }
